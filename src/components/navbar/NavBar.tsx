@@ -18,8 +18,27 @@ const navItems = [
   { href: "/#contact", label: "Contact" },
 ];
 
-export function Navbar() {
+function NavLink({
+  href,
+  ...props
+}: React.ComponentPropsWithoutRef<"a"> & { href: string }) {
   const pathname = usePathname();
+
+  // Keep the current enquiry and let the browser handle same-page jumps.
+  if (pathname === "/" && (href === "/" || href.startsWith("/#"))) {
+    return <a href={href === "/" ? "#about" : href.slice(1)} {...props} />;
+  }
+
+  return (
+    <Link
+      href={href}
+      aria-current={pathname === href ? "page" : undefined}
+      {...props}
+    />
+  );
+}
+
+export function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false);
 
   const trigger = React.useRef<HTMLButtonElement>(null);
@@ -39,7 +58,7 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 lg:px-8">
         {/* Logo */}
         <div className="flex items-center gap-2">
-          <Link
+          <NavLink
             href="/"
             onClick={close}
             className="flex items-center gap-2 text-slate-50"
@@ -48,20 +67,19 @@ export function Navbar() {
             <span className="text-base font-semibold tracking-tight">
               Portfolio
             </span>
-          </Link>
+          </NavLink>
         </div>
 
         {/* Desktop nav */}
         <ul className="hidden items-center gap-5 text-sm font-medium text-slate-200 lg:flex">
           {navItems.map((item) => (
             <li key={item.href}>
-              <Link
+              <NavLink
                 href={item.href}
-                aria-current={pathname === item.href ? "page" : undefined}
                 className="transition hover:text-emerald-400 aria-[current=page]:text-emerald-300"
               >
                 {item.label}
-              </Link>
+              </NavLink>
             </li>
           ))}
         </ul>
@@ -100,15 +118,14 @@ export function Navbar() {
         >
           <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 pb-4 pt-2">
             {navItems.map((item) => (
-              <Link
+              <NavLink
                 key={item.href}
                 href={item.href}
-                aria-current={pathname === item.href ? "page" : undefined}
                 onClick={close}
                 className="text-sm font-medium text-slate-200 transition hover:text-emerald-400"
               >
                 {item.label}
-              </Link>
+              </NavLink>
             ))}
 
             <a

@@ -19,7 +19,7 @@ export const skills = [
     title: "Frontend",
     skills: [
       {
-        name: "React Js",
+        name: "React",
         image: "/images/skills/react.svg",
       },
       {
@@ -27,7 +27,7 @@ export const skills = [
         image: "/images/skills/redux.svg",
       },
       {
-        name: "Next Js",
+        name: "Next.js",
         image: "/images/skills/next-js.svg",
       },
       // {
@@ -51,6 +51,10 @@ export const skills = [
         image: "/images/skills/typescript.svg",
       },
       {
+        name: "jQuery",
+        image: "/images/skills/jquery.svg",
+      },
+      {
         name: "Bootstrap",
         image: "/images/skills/bootstrap.svg",
       },
@@ -69,19 +73,15 @@ export const skills = [
     title: "Backend",
     skills: [
       {
-        name: "Node Js",
+        name: "Node.js",
         image: "/images/skills/node-js.svg",
       },
       {
-        name: "Express Js",
+        name: "Express.js",
         image: "/images/skills/express.svg",
       },
       {
-        name: "jQuery",
-        image: "/images/skills/jquery.svg",
-      },
-      {
-        name: "GraphQl",
+        name: "GraphQL",
         image: "/images/skills/graphql.svg",
       },
       {
@@ -101,7 +101,7 @@ export const skills = [
         image: "/images/skills/mysql.svg",
       },
       {
-        name: "Postgresql",
+        name: "PostgreSQL",
         image: "/images/skills/postgresql.svg",
       },
       {
@@ -164,7 +164,7 @@ export const skills = [
         image: "/images/skills/jest.svg",
       },
       {
-        name: "PlayWright",
+        name: "Playwright",
         image: "/images/skills/playwright.svg",
       },
     ],
@@ -174,15 +174,14 @@ export const skills = [
 export const experiences = [
   {
     id: 0,
-    img: "",
     role: "Freelance Full Stack Developer",
     company: "",
     date: "Aug 2023 - Present Day",
     desc: "Working on Full Stack and Front End projects for various clients",
     skills: [
-      "ReactJS",
+      "React",
       "Redux",
-      "NodeJs",
+      "Node.js",
       "Material UI",
       "HTML",
       "CSS",
@@ -245,6 +244,18 @@ export const projects = [
     webapp: "https://crown-clothing-ib.netlify.app",
   },
   {
+    id: 2,
+    title: "RecipeShare",
+    date: "Jun 2023 - Jul 2023",
+    description:
+      "RecipeShare is a full-stack social media web application that allows users to discover, share, and engage with recipes in a community-driven environment.\n\nRegistered users can create and publish recipes, search and filter content, follow other users, vote on recipes, and participate in discussions through comments. The platform supports full user authentication and profile management, enabling users to build a presence within the community while discovering new culinary inspiration.\n\nThe project focuses on delivering a responsive, user-friendly experience across devices and demonstrates the implementation of real-world social features such as user feeds, voting systems, follower relationships, and CRUD workflows backed by a REST API.",
+    image: "/images/projects/recipeshare-responsive.png",
+    tags: ["JavaScript", "REST API"],
+    category: "web app",
+    github: "https://github.com/stevebiczyk/pp5-recipe-share-sb",
+    webapp: "https://recipe-share-sb-38760b27e610.herokuapp.com/",
+  },
+  {
     id: 1,
     title: "Django BnB",
     date: "Jun 2023 - Jul 2023",
@@ -254,7 +265,7 @@ export const projects = [
       "Next.js",
       "TypeScript",
       "React 19",
-      "Tailwind",
+      "Tailwind CSS",
       "Zustand",
       "Socket.IO",
       "Django 5",
@@ -267,18 +278,6 @@ export const projects = [
     ],
     category: "web app",
     github: "https://github.com/stevebiczyk/djangobnb",
-  },
-  {
-    id: 2,
-    title: "RecipeShare",
-    date: "Jun 2023 - Jul 2023",
-    description:
-      "RecipeShare is a full-stack social media web application that allows users to discover, share, and engage with recipes in a community-driven environment.\n\nRegistered users can create and publish recipes, search and filter content, follow other users, vote on recipes, and participate in discussions through comments. The platform supports full user authentication and profile management, enabling users to build a presence within the community while discovering new culinary inspiration.\n\nThe project focuses on delivering a responsive, user-friendly experience across devices and demonstrates the implementation of real-world social features such as user feeds, voting systems, follower relationships, and CRUD workflows backed by a REST API.",
-    image: "/images/projects/recipeshare-responsive.png",
-    tags: ["JavaScript", "REST API"],
-    category: "web app",
-    github: "https://github.com/stevebiczyk/pp5-recipe-share-sb",
-    webapp: "https://recipe-share-sb-38760b27e610.herokuapp.com/",
   },
   {
     id: 3,

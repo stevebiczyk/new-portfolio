@@ -16,7 +16,7 @@ export function ExperienceCard({ experience }: { experience: Experience }) {
   return (
     <article className="rounded-2xl border border-slate-800 bg-slate-950/70 p-5 shadow-lg shadow-black/40">
       <header className="flex gap-3">
-        {experience.img ? (
+        {experience.img && (
           <Image
             unoptimized
             width={48}
@@ -30,8 +30,6 @@ export function ExperienceCard({ experience }: { experience: Experience }) {
             className="mt-1 h-10 w-10 rounded-lg object-cover sm:h-12 sm:w-12"
             loading="lazy"
           />
-        ) : (
-          <div className="mt-1 h-10 w-10 rounded-lg bg-slate-700/40 sm:h-12 sm:w-12" />
         )}
 
         <div className="flex-1">

@@ -97,7 +97,7 @@ export function ProjectCard({ project }: { project: Project }) {
         )}
 
         {/* Links */}
-        <div className="mt-5 flex flex-wrap gap-3">
+        <div className="mt-auto flex flex-wrap gap-3 pt-5">
           {project.webapp && (
             <a
               href={project.webapp}

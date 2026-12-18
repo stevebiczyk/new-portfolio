@@ -31,10 +31,16 @@ export function HeroSection() {
               <span aria-hidden="true" className="motion-reduce:hidden">
                 I&apos;m a
               </span>
-              <span
-                className="text-emerald-400 motion-reduce:hidden"
+              <div
+                className="grid text-emerald-400 motion-reduce:hidden [&>*]:col-start-1 [&>*]:row-start-1"
                 aria-hidden="true"
               >
+                {/* Reserve the full role width so typing cannot shift section anchors. */}
+                {Bio.roles.map((role) => (
+                  <span key={role} className="invisible">
+                    {role}|
+                  </span>
+                ))}
                 <Typewriter
                   options={{
                     strings: Bio.roles,
@@ -42,7 +48,7 @@ export function HeroSection() {
                     loop: false,
                   }}
                 />
-              </span>
+              </div>
             </div>
           </div>
 
