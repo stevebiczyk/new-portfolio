@@ -10,6 +10,10 @@ const FILTERS = [
   { id: "web app", label: "Web applications" },
 ] as const;
 
+const available = FILTERS.filter(
+  ({ id }) => id === "all" || projects.some((p) => p.category === id)
+);
+
 type FilterId = (typeof FILTERS)[number]["id"];
 
 export function ProjectsSection() {
@@ -31,26 +35,29 @@ export function ProjectsSection() {
         </p>
 
         {/* Filters */}
-        <div className="mt-6 inline-flex items-center gap-px rounded-xl border border-emerald-500/70 bg-slate-900/60 p-1 text-xs font-medium text-emerald-300 sm:text-sm">
-          {FILTERS.map((f) => {
-            const isActive = filter === f.id;
-            return (
-              <button
-                key={f.id}
-                type="button"
-                onClick={() => setFilter(f.id)}
-                className={[
-                  "rounded-lg px-3 py-1.5 transition",
-                  isActive
-                    ? "bg-emerald-500 text-slate-950 shadow-sm"
-                    : "text-emerald-200 hover:bg-emerald-500/10",
-                ].join(" ")}
-              >
-                {f.label.toUpperCase()}
-              </button>
-            );
-          })}
-        </div>
+        {available.length > 2 && (
+          <div className="mt-6 inline-flex items-center gap-px rounded-xl border border-emerald-500/70 bg-slate-900/60 p-1 text-xs font-medium text-emerald-300 sm:text-sm">
+            {available.map((f) => {
+              const isActive = filter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setFilter(f.id)}
+                  className={[
+                    "rounded-lg px-3 py-1.5 transition",
+                    isActive
+                      ? "bg-emerald-500 text-slate-950 shadow-sm"
+                      : "text-emerald-200 hover:bg-emerald-500/10",
+                  ].join(" ")}
+                >
+                  {f.label.toUpperCase()}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Cards */}

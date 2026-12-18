@@ -1,7 +1,6 @@
-"use client";
+import Image from "next/image";
 
 import { skills } from "@/data/contents";
-import Image from "next/image";
 
 export function SkillsSection() {
   return (
@@ -32,10 +31,12 @@ export function SkillsSection() {
                     className="flex flex-col items-center gap-2 rounded-lg border border-transparent p-3 transition hover:border-slate-800 hover:bg-slate-800/50"
                   >
                     <div className="relative h-10 w-10 overflow-hidden rounded md:h-12 md:w-12">
-                      {/* Using standard img for external URLs to avoid domain config overhead for now */}
-                      <img
+                      <Image
+                        unoptimized
+                        width={48}
+                        height={48}
                         src={skill.image}
-                        alt={skill.name}
+                        alt=""
                         className="h-full w-full object-contain"
                         loading="lazy"
                       />

@@ -1,22 +1,7 @@
-"use client";
-
 import { experiences } from "@/data/contents";
 import { ExperienceCard } from "./ExperienceCard";
 
-type Experience = {
-  id?: number;
-  img?: string;
-  role: string;
-  company?: string;
-  date?: string;
-  desc?: string;
-  skills?: string[];
-  doc?: string;
-};
-
 export function ExperienceSection() {
-  const items = (experiences as Experience[]) ?? [];
-
   return (
     <section
       id="experience"
@@ -39,7 +24,7 @@ export function ExperienceSection() {
 
         {/* Timeline */}
         <ol className="relative mt-12 space-y-6 border-l border-slate-700/60 pl-6">
-          {items.map((exp, idx) => (
+          {experiences.map((exp, idx) => (
             <li key={exp.id ?? `${exp.role}-${idx}`} className="relative">
               {/* Dot */}
               <span className="absolute -left-[9px] top-6 h-4 w-4 rounded-full border border-emerald-400 bg-slate-950 shadow shadow-emerald-500/20" />

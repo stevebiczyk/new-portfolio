@@ -1,7 +1,8 @@
-"use client";
+import Image from "next/image";
 
 type Education = {
   img?: string;
+  darkLogoBackground?: boolean;
   school: string;
   date?: string;
   grade?: string;
@@ -14,10 +15,15 @@ export function EducationCard({ item }: { item: Education }) {
     <article className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 shadow-lg shadow-black/40">
       <header className="flex gap-3">
         {item.img ? (
-          <img
+          <Image
+            unoptimized
+            width={48}
+            height={48}
             src={item.img}
             alt={`${item.school} logo`}
-            className="mt-1 h-10 w-10 rounded-lg object-contain bg-slate-50/90 p-1 sm:h-12 sm:w-12"
+            className={`mt-1 h-10 w-10 rounded-lg object-contain p-1 sm:h-12 sm:w-12 ${
+              item.darkLogoBackground ? "bg-slate-800" : "bg-slate-50/90"
+            }`}
             loading="lazy"
           />
         ) : (

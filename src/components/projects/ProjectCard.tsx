@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 type ProjectMember = {
   name: string;
   img?: string;
@@ -26,7 +28,9 @@ export function ProjectCard({ project }: { project: Project }) {
       {/* Image */}
       {project.image && (
         <div className="relative mb-4 h-44 w-full overflow-hidden rounded-xl bg-slate-800">
-          <img
+          <Image
+            fill
+            sizes="(min-width: 1024px) 434px, (min-width: 768px) 45vw, 90vw"
             src={project.image}
             alt={project.title}
             className="h-full w-full object-cover"
@@ -76,7 +80,10 @@ export function ProjectCard({ project }: { project: Project }) {
               >
                 <div className="h-8 w-8 overflow-hidden rounded-full border-2 border-slate-900 bg-slate-800 shadow">
                   {m.img ? (
-                    <img
+                    <Image
+                      unoptimized
+                      width={32}
+                      height={32}
                       src={m.img}
                       alt={m.name}
                       className="h-full w-full object-cover"

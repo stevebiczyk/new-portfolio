@@ -1,21 +1,7 @@
-"use client";
-
 import { education } from "@/data/contents";
 import { EducationCard } from "./EducationCard";
 
-type Education = {
-  id?: number;
-  img?: string;
-  school: string;
-  date?: string;
-  grade?: string;
-  desc?: string;
-  qual?: string;
-};
-
 export function EducationSection() {
-  const items = (education as Education[]) ?? [];
-
   return (
     <section
       id="education"
@@ -37,7 +23,7 @@ export function EducationSection() {
         </div>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {items.map((item, idx) => (
+          {education.map((item, idx) => (
             <EducationCard
               key={item.id ?? `${item.school}-${idx}`}
               item={item}

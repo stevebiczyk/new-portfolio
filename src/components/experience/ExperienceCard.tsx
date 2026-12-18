@@ -1,6 +1,6 @@
-// src/components/experience/ExperienceCard.tsx
-"use client";
+import Image from "next/image";
 
+// src/components/experience/ExperienceCard.tsx
 type Experience = {
   id?: number;
   img?: string;
@@ -17,7 +17,10 @@ export function ExperienceCard({ experience }: { experience: Experience }) {
     <article className="rounded-2xl border border-slate-800 bg-slate-950/70 p-5 shadow-lg shadow-black/40">
       <header className="flex gap-3">
         {experience.img ? (
-          <img
+          <Image
+            unoptimized
+            width={48}
+            height={48}
             src={experience.img}
             alt={
               experience.company
