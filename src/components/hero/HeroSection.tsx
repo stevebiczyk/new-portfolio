@@ -9,15 +9,15 @@ export function HeroSection() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden border-b border-slate-800 bg-slate-900/70 hero-clip"
+      className="relative scroll-mt-20 overflow-hidden border-b border-slate-800 bg-slate-900/70 hero-clip"
     >
       <div className="pointer-events-none absolute inset-0 bg-linear-to-tr from-fuchsia-500/10 via-transparent to-sky-500/10" />
 
-      <div className="relative mx-auto flex max-w-5xl flex-col-reverse items-center gap-10 px-4 py-16 md:flex-row md:items-center md:px-8">
+      <div className="relative mx-auto flex max-w-5xl flex-col items-center gap-10 px-4 py-10 md:py-16 md:flex-row md:items-center md:px-8">
         {/* Left: text */}
         <div className="flex-1 space-y-6">
           <p className="text-sm font-medium text-emerald-300">
-            Web & software developer
+            Independent full-stack developer
           </p>
 
           <div>
@@ -25,13 +25,21 @@ export function HeroSection() {
               Hi, I&apos;m {Bio.name}.
             </h1>
             <div className="mt-3 flex flex-wrap items-center gap-2 text-lg font-semibold text-slate-100 md:text-2xl">
-              <span>I&apos;m a</span>
-              <span className="text-emerald-400">
+              <span className="sr-only motion-reduce:not-sr-only">
+                {Bio.roles[0]}
+              </span>
+              <span aria-hidden="true" className="motion-reduce:hidden">
+                I&apos;m a
+              </span>
+              <span
+                className="text-emerald-400 motion-reduce:hidden"
+                aria-hidden="true"
+              >
                 <Typewriter
                   options={{
                     strings: Bio.roles,
                     autoStart: true,
-                    loop: true,
+                    loop: false,
                   }}
                 />
               </span>
@@ -44,10 +52,16 @@ export function HeroSection() {
 
           <div className="flex flex-wrap items-center gap-3">
             <a
+              href="#contact"
+              className="rounded-full bg-emerald-400 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-emerald-300"
+            >
+              Discuss a project
+            </a>
+            <a
               href={Bio.CV}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex w-full max-w-xs items-center justify-center rounded-full bg-linear-to-r from-violet-500 to-fuchsia-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/25 transition hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+              className="rounded-full border border-slate-500 px-5 py-3 text-sm font-semibold hover:border-emerald-300"
             >
               See my CV
             </a>
@@ -75,11 +89,11 @@ export function HeroSection() {
           <div className="relative h-52 w-52 overflow-hidden rounded-full border-2 border-emerald-400 shadow-lg shadow-emerald-500/30 sm:h-64 sm:w-64 md:h-80 md:w-80">
             <Image
               src="/HeroImage.jpg"
-              alt="Portrait"
+              alt="Istvan Biczyk"
               fill
-              sizes="(max-width: 768px) 208px, (max-width: 1024px) 256px, 320px"
+              sizes="(max-width: 639px) 208px, (max-width: 767px) 256px, 320px"
               className="object-cover"
-              priority
+              preload
             />
           </div>
         </div>

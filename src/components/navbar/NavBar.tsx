@@ -2,32 +2,48 @@
 "use client";
 
 import React from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { DiCssdeck } from "react-icons/di";
 import { FaBars } from "react-icons/fa";
 import { Bio } from "@/data/contents";
 
 const navItems = [
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#education", label: "Education" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#education", label: "Education" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = React.useState(false);
 
+  const trigger = React.useRef<HTMLButtonElement>(null);
   const toggle = () => setIsOpen((prev) => !prev);
   const close = () => setIsOpen(false);
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/80 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 md:px-8">
+    <nav
+      onKeyDown={(event) => {
+        if (isOpen && event.key === "Escape") {
+          close();
+          trigger.current?.focus();
+        }
+      }}
+      className="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/80 backdrop-blur"
+    >
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 lg:px-8">
         {/* Logo */}
         <div className="flex items-center gap-2">
-          <Link href="/" className="flex items-center gap-2 text-slate-50">
+          <Link
+            href="/"
+            onClick={close}
+            className="flex items-center gap-2 text-slate-50"
+          >
             <DiCssdeck size="2rem" />
             <span className="text-base font-semibold tracking-tight">
               Portfolio
@@ -36,12 +52,13 @@ export function Navbar() {
         </div>
 
         {/* Desktop nav */}
-        <ul className="hidden items-center gap-8 text-sm font-medium text-slate-200 md:flex">
+        <ul className="hidden items-center gap-5 text-sm font-medium text-slate-200 lg:flex">
           {navItems.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="transition hover:text-emerald-400"
+                aria-current={pathname === item.href ? "page" : undefined}
+                className="transition hover:text-emerald-400 aria-[current=page]:text-emerald-300"
               >
                 {item.label}
               </Link>
@@ -50,7 +67,7 @@ export function Navbar() {
         </ul>
 
         {/* Desktop GitHub button */}
-        <div className="hidden md:flex">
+        <div className="hidden lg:flex">
           <a
             href={Bio.github}
             target="_blank"
@@ -64,8 +81,11 @@ export function Navbar() {
         {/* Mobile menu toggle */}
         <button
           type="button"
+          ref={trigger}
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? "mobile-menu" : undefined}
           onClick={toggle}
-          className="inline-flex items-center justify-center rounded-full p-2 text-slate-200 outline-none ring-0 transition hover:bg-slate-800 md:hidden"
+          className="inline-flex items-center justify-center rounded-full p-2 text-slate-200 focus-visible:ring-2 focus-visible:ring-emerald-300 transition hover:bg-slate-800 lg:hidden"
           aria-label="Toggle navigation menu"
         >
           <FaBars />
@@ -74,12 +94,16 @@ export function Navbar() {
 
       {/* Mobile menu */}
       {isOpen && (
-        <div className="border-b border-slate-800 bg-slate-950/95 md:hidden">
+        <div
+          id="mobile-menu"
+          className="max-h-[75dvh] overflow-y-auto border-b border-slate-800 bg-slate-950/95 lg:hidden"
+        >
           <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 pb-4 pt-2">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
                 onClick={close}
                 className="text-sm font-medium text-slate-200 transition hover:text-emerald-400"
               >
